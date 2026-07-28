@@ -1237,6 +1237,32 @@ export default function CustomerDashboard({ dbState, lang, initialOpenWizard = f
                       </div>
                     )}
                   </div>
+
+                  {/* Refund Policy Card */}
+                  <div className="w-full max-w-md bg-slate-950/80 border border-[#F59E0B]/20 rounded-2xl p-4 text-left flex flex-col gap-3 mt-4">
+                    <div className="flex items-center gap-2 border-b border-slate-900 pb-2">
+                      <span className="material-symbols-outlined text-[#F59E0B] text-base">policy</span>
+                      <h5 className="font-serif text-[#F59E0B] text-xs font-bold uppercase tracking-wider">Refund Rules / રીફંડ અને રદ કરવાના નિયમો</h5>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-[10px] leading-relaxed">
+                      {/* English Rules */}
+                      <div className="flex flex-col gap-1.5 border-r border-slate-900/60 pr-3">
+                        <span className="text-[#F59E0B] font-bold uppercase tracking-wider font-sans">English Terms:</span>
+                        <p>1. **Cancellation**: 100% refund if cancelled 15+ days prior to wedding. 50% refund if cancelled 7-14 days prior. No refund within 7 days.</p>
+                        <p>2. **Escrow Guarantee**: Payments are held in secure escrow. Settle-out occurs only after successful service delivery.</p>
+                        <p>3. **Breakdown Cover**: In case of mechanical breakdown, a replacement car of equal/higher segment is provided, or a 100% full refund.</p>
+                      </div>
+
+                      {/* Gujarati Rules */}
+                      <div className="flex flex-col gap-1.5 pl-1">
+                        <span className="text-[#F59E0B] font-bold uppercase tracking-wider font-sans">ગુજરાતી નિયમો:</span>
+                        <p>૧. **બુકિંગ રદ કરવા પર**: લગ્નના ૧૫ દિવસ પહેલા રદ કરવા પર ૧૦૦% રીફંડ. ૭-૧૪ દિવસ પહેલા ૫૦% રીફંડ. ૭ દિવસની અંદર રદ કરવા પર કોઈ રીફંડ મળશે નહીં.</p>
+                        <p>૨. **એસ્ક્રો ગેરંટી**: ચુકવણી પ્લેટફોર્મના એસ્ક્રો ખાતામાં સુરક્ષિત રહે છે. પ્રસંગ પૂર્ણ થયા બાદ જ પૈસા માલિકને ટ્રાન્સફર થશે.</p>
+                        <p>૩. **ગાડી બ્રેકડાઉન**: મુસાફરી દરમિયાન ટેકનિકલ ખામી સર્જાય તો સમાન શ્રેણીની બીજી ગાડી અથવા ૧૦૦% પૂરેપૂરું વળતર મળશે.</p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               )}
             </div>
