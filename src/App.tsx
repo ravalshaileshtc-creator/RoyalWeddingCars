@@ -78,41 +78,50 @@ export default function App() {
     EN: {
       brand: 'ROYAL GUJARAT',
       slogan: 'The Pinnacle of Celebrations',
-      home: 'Home',
-      showroom: 'Showroom',
+      home: 'Showroom',
       booking: 'Booking',
       profile: 'Profile',
       owner: 'Owner Portal',
       admin: 'Admin Panel',
+      backToCustomer: 'Customer View',
       chatHeader: 'Royal Concierge',
       chatPlaceholder: 'Ask about luxury cars, prices, availability...',
       callSupport: 'Support Hotline: +91 79 4001 9800',
+      footerStaff: 'Staff Console',
+      footerOwner: 'Partner Portal',
+      footerCopy: '© 2026 Royal Wedding Cars Gujarat. All Rights Reserved. Escrow Secured.',
     },
     GUJ: {
       brand: 'રોયલ ગુજરાત',
       slogan: 'ઉત્સવોનું શિખર',
-      home: 'હોમ',
-      showroom: 'શોરૂમ',
+      home: 'શોરૂમ',
       booking: 'બુકિંગ',
       profile: 'પ્રોફાઇલ',
       owner: 'ઓનર પોર્ટલ',
       admin: 'એડમિન પેનલ',
+      backToCustomer: 'ગ્રાહક શોરૂમ',
       chatHeader: 'રોયલ દ્વારપાળ',
       chatPlaceholder: 'લક્ઝરી કાર, કિંમતો, ઉપલબ્ધતા વિશે પૂછો...',
       callSupport: 'સપોર્ટ હોટલાઇન: +91 79 4001 9800',
+      footerStaff: 'સ્ટાફ લોગિન',
+      footerOwner: 'વાહન ભાગીદાર',
+      footerCopy: '© ૨૦૨૬ રોયલ વેડિંગ કાર્સ ગુજરાત. સર્વાધિકાર સુરક્ષિત. એસ્ક્રો પ્રમાણિત.',
     },
     HIN: {
       brand: 'रॉयल गुजरात',
       slogan: 'उत्सवों का शिखर',
-      home: 'होम',
-      showroom: 'शोरूम',
+      home: 'शोरूम',
       booking: 'बुकिंग',
       profile: 'प्रोफाइल',
       owner: 'ओनर पोर्टल',
       admin: 'एडमिन पैनल',
+      backToCustomer: 'ग्राहक शोरूम',
       chatHeader: 'रॉयल दरबान',
       chatPlaceholder: 'लक्जरी कारों, कीमतों, उपलब्धता के बारे में पूछें...',
       callSupport: 'सपोर्ट हेल्पलाइन: +91 79 4001 9800',
+      footerStaff: 'स्टाफ लॉगिन',
+      footerOwner: 'वाहन भागीदार',
+      footerCopy: '© 2026 रॉयल वेडिंग कार्स गुजरात. सर्वाधिकार सुरक्षित. एस्क्रो प्रमाणित.',
     }
   };
 
@@ -128,6 +137,8 @@ export default function App() {
       </div>
     );
   }
+
+  const isStaffMode = activeTab === 'owner' || activeTab === 'admin';
 
   return (
     <div className="min-h-screen bg-[#07080a] text-slate-200 flex flex-col font-sans select-none overflow-x-hidden relative">
@@ -154,30 +165,35 @@ export default function App() {
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8 z-10">
-          <button 
-            onClick={() => navigateTo('home')} 
-            className={`font-sans font-bold text-xs uppercase tracking-widest transition-all ${activeTab === 'home' ? 'text-[#F59E0B]' : 'text-slate-400 hover:text-[#F59E0B]'}`}
-          >
-            {t.home}
-          </button>
-          <button 
-            onClick={() => navigateTo('booking')} 
-            className={`font-sans font-bold text-xs uppercase tracking-widest transition-all ${activeTab === 'booking' ? 'text-[#F59E0B]' : 'text-slate-400 hover:text-[#F59E0B]'}`}
-          >
-            {t.booking}
-          </button>
-          <button 
-            onClick={() => navigateTo('owner')} 
-            className={`font-sans font-bold text-xs uppercase tracking-widest transition-all ${activeTab === 'owner' ? 'text-[#F59E0B]' : 'text-slate-400 hover:text-[#F59E0B]'}`}
-          >
-            {t.owner}
-          </button>
-          <button 
-            onClick={() => navigateTo('admin')} 
-            className={`font-sans font-bold text-xs uppercase tracking-widest transition-all ${activeTab === 'admin' ? 'text-[#F59E0B]' : 'text-slate-400 hover:text-[#F59E0B]'}`}
-          >
-            {t.admin}
-          </button>
+          {isStaffMode ? (
+            <>
+              <button 
+                onClick={() => navigateTo('home')} 
+                className="bg-slate-900 border border-[#F59E0B]/20 hover:border-[#F59E0B] text-[#F59E0B] font-sans font-bold text-xs uppercase tracking-widest px-4 py-2 rounded-full transition-all flex items-center gap-1.5"
+              >
+                <span className="material-symbols-outlined text-xs">arrow_back</span> {t.backToCustomer}
+              </button>
+              <span className="text-slate-700">|</span>
+              <span className="text-slate-300 font-serif text-sm tracking-wider font-bold capitalize">
+                {activeTab === 'owner' ? t.owner : t.admin}
+              </span>
+            </>
+          ) : (
+            <>
+              <button 
+                onClick={() => navigateTo('home')} 
+                className={`font-sans font-bold text-xs uppercase tracking-widest transition-all ${activeTab === 'home' ? 'text-[#F59E0B]' : 'text-slate-400 hover:text-[#F59E0B]'}`}
+              >
+                {t.home}
+              </button>
+              <button 
+                onClick={() => navigateTo('booking')} 
+                className={`font-sans font-bold text-xs uppercase tracking-widest transition-all ${activeTab === 'booking' ? 'text-[#F59E0B]' : 'text-slate-400 hover:text-[#F59E0B]'}`}
+              >
+                {t.booking}
+              </button>
+            </>
+          )}
         </nav>
 
         {/* Language Selector */}
@@ -243,6 +259,29 @@ export default function App() {
           <AdminDashboard dbState={dbState} lang={currentLang} />
         )}
       </main>
+
+      {/* Subtle Corporate Footer for Admin/Owner routing link */}
+      {!isStaffMode && (
+        <footer className="w-full bg-[#050608]/90 border-t border-slate-900 py-12 px-6 text-center z-10">
+          <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6 text-xs text-slate-500">
+            <p className="font-sans">{t.footerCopy}</p>
+            <div className="flex gap-6 font-bold tracking-wider uppercase">
+              <button 
+                onClick={() => navigateTo('owner')}
+                className="hover:text-[#F59E0B] transition-colors"
+              >
+                💼 {t.footerOwner}
+              </button>
+              <button 
+                onClick={() => navigateTo('admin')}
+                className="hover:text-[#F59E0B] transition-colors"
+              >
+                🛡️ {t.footerStaff}
+              </button>
+            </div>
+          </div>
+        </footer>
+      )}
 
       {/* Floating AI Chat Bot Drawer */}
       <div className={`fixed bottom-24 right-6 z-50 flex flex-col items-end transition-all ${chatOpen ? 'w-80 sm:w-96' : 'w-14'}`}>
@@ -328,45 +367,41 @@ export default function App() {
 
       {/* Mobile Bottom Navigation Bar */}
       <nav className="fixed bottom-0 left-0 w-full h-20 z-50 bg-[#07080a]/95 backdrop-blur-xl border-t border-[#F59E0B]/10 flex justify-around items-center px-2 md:hidden">
-        <button 
-          onClick={() => navigateTo('home')} 
-          className={`flex flex-col items-center gap-1 py-1.5 transition-all active:scale-90 ${activeTab === 'home' ? 'text-[#F59E0B]' : 'text-slate-500'}`}
-        >
-          <span className="material-symbols-outlined text-2xl font-light">directions_car</span>
-          <span className="text-[10px] font-sans uppercase font-bold tracking-wider">{t.showroom}</span>
-        </button>
+        {isStaffMode ? (
+          <button 
+            onClick={() => navigateTo('home')} 
+            className="flex flex-col items-center gap-1 py-1.5 transition-all active:scale-90 text-[#F59E0B] font-bold"
+          >
+            <span className="material-symbols-outlined text-2xl">arrow_back</span>
+            <span className="text-[10px] font-sans uppercase tracking-wider">{t.backToCustomer}</span>
+          </button>
+        ) : (
+          <>
+            <button 
+              onClick={() => navigateTo('home')} 
+              className={`flex flex-col items-center gap-1 py-1.5 transition-all active:scale-90 ${activeTab === 'home' ? 'text-[#F59E0B]' : 'text-slate-500'}`}
+            >
+              <span className="material-symbols-outlined text-2xl font-light">directions_car</span>
+              <span className="text-[10px] font-sans uppercase font-bold tracking-wider">{t.home}</span>
+            </button>
 
-        <button 
-          onClick={() => navigateTo('booking')} 
-          className={`flex flex-col items-center gap-1 py-1.5 transition-all active:scale-90 ${activeTab === 'booking' ? 'text-[#F59E0B]' : 'text-slate-500'}`}
-        >
-          <span className="material-symbols-outlined text-2xl font-light">calendar_month</span>
-          <span className="text-[10px] font-sans uppercase font-bold tracking-wider">{t.booking}</span>
-        </button>
+            <button 
+              onClick={() => navigateTo('booking')} 
+              className={`flex flex-col items-center gap-1 py-1.5 transition-all active:scale-90 ${activeTab === 'booking' ? 'text-[#F59E0B]' : 'text-slate-500'}`}
+            >
+              <span className="material-symbols-outlined text-2xl font-light">calendar_month</span>
+              <span className="text-[10px] font-sans uppercase font-bold tracking-wider">{t.booking}</span>
+            </button>
 
-        <button 
-          onClick={() => navigateTo('profile')} 
-          className={`flex flex-col items-center gap-1 py-1.5 transition-all active:scale-90 ${activeTab === 'profile' ? 'text-[#F59E0B]' : 'text-slate-500'}`}
-        >
-          <span className="material-symbols-outlined text-2xl font-light">person</span>
-          <span className="text-[10px] font-sans uppercase font-bold tracking-wider">{t.profile}</span>
-        </button>
-
-        <button 
-          onClick={() => navigateTo('owner')} 
-          className={`flex flex-col items-center gap-1 py-1.5 transition-all active:scale-90 ${activeTab === 'owner' ? 'text-[#F59E0B]' : 'text-slate-500'}`}
-        >
-          <span className="material-symbols-outlined text-2xl font-light">manage_accounts</span>
-          <span className="text-[10px] font-sans uppercase font-bold tracking-wider">Owner</span>
-        </button>
-
-        <button 
-          onClick={() => navigateTo('admin')} 
-          className={`flex flex-col items-center gap-1 py-1.5 transition-all active:scale-90 ${activeTab === 'admin' ? 'text-[#F59E0B]' : 'text-slate-500'}`}
-        >
-          <span className="material-symbols-outlined text-2xl font-light">admin_panel_settings</span>
-          <span className="text-[10px] font-sans uppercase font-bold tracking-wider">Admin</span>
-        </button>
+            <button 
+              onClick={() => navigateTo('profile')} 
+              className={`flex flex-col items-center gap-1 py-1.5 transition-all active:scale-90 ${activeTab === 'profile' ? 'text-[#F59E0B]' : 'text-slate-500'}`}
+            >
+              <span className="material-symbols-outlined text-2xl font-light">person</span>
+              <span className="text-[10px] font-sans uppercase font-bold tracking-wider">{t.profile}</span>
+            </button>
+          </>
+        )}
       </nav>
     </div>
   );
