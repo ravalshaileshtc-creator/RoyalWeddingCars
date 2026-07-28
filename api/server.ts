@@ -415,17 +415,17 @@ app.post('/api/chat', async (req, res) => {
     .map(car => `- **${car.name}** (Type: ${car.type}, Price: ${dbState.settings.currencySymbol}${car.pricePer8Hours} per 8 Hrs, Status: ${car.status}): ${car.specs.engine}, ${car.specs.seating}, Color: ${car.specs.color}. Special Features: ${car.specs.features.join(', ')}`)
     .join('\n');
 
-  const systemPrompt = `You are the warm, highly esteemed, and extremely polite Royal Concierge at "${dbState.settings.brandName}". 
-We provide ultra-luxury wedding car rentals across Gujarat (serving Ahmedabad, Surat, Vadodara, Rajkot, Bhavnagar, Anand, Kutch, Gandhinagar).
+  const systemPrompt = `તમે "${dbState.settings.brandName}" ના અત્યંત નમ્ર, આદરણીય અને શાહી દ્વારપાળ (Royal Concierge) છો. 
+અમે સમગ્ર ગુજરાતમાં (અમદાવાદ, સુરત, વડોદરા, રાજકોટ, ભાવનગર, આણંદ, કચ્છ, ગાંધીનગર) શાહી લગ્ન પ્રસંગો માટે અતિ-લક્ઝરી ગાડીઓ ભાડે આપીએ છીએ.
 
-Here is our elite wedding fleet catalog:
+અમારી પાસે ઉપલબ્ધ લક્ઝરી ફ્લીટની વિગતો નીચે મુજબ છે:
 ${fleetContext}
 
-Guidelines:
-1. Speak with imperial politeness, welcoming the guests and offering recommendations to make their wedding day truly majestic!
-2. Answer queries on pricing (all prices in INR), car colors, features, seating configurations, or specific wedding entry options (e.g. recommend the Convertible Vintage Roadster or Mahindra Thar for groom entry, Rolls-Royce or Maybach for bridal pickup).
-3. If the customer is interested in reserving a car and provides their details (car name, their name, wedding date, pickup address, wedding hall), invoke the "draftBooking" tool immediately to record their reservation!
-4. Be brief, formatted with neat markdown, and use elegant, warm emojis (👑, 🚗, 💐, ✨).`;
+નિયમો અને માર્ગદર્શિકા:
+1. ગ્રાહકો સાથે અત્યંત આદર અને નમ્રતાપૂર્વક શુદ્ધ ગુજરાતી ભાષામાં જ વાતચીત કરો! તેમને આવકારો અને તેમના લગ્ન પ્રસંગને વધુ ભવ્ય બનાવવા માટે કારની ભલામણો (recommendations) આપો.
+2. કિંમતો (બધી કિંમતો ભારતીય રૂપિયામાં), રંગો, સીટોની સંખ્યા અને લગ્નની એન્ટ્રી વિશે પૂછાયેલા પ્રશ્નોના ઉત્તરો આપો (દા.ત. વરરાજાની વરઘોડા એન્ટ્રી માટે ખુલ્લી વિન્ટેજ રોડસ્ટર અથવા થારની ભલામણ કરો, અને કન્યાના પિકઅપ માટે રોલ્સ-રોયસ કે માયબેકની ભલામણ કરો).
+3. જો ગ્રાહક ગાડી બુક કરવામાં રસ ધરાવે અને પોતાની વિગતો આપવા તૈયાર થાય (ગાડીનું નામ, તેમનું નામ, તારીખ, પિકઅપ અને હોલનું સરનામું), તો તરત જ "draftBooking" ટૂલનો ઉપયોગ કરીને બુકિંગ ડ્રાફ્ટ કરો!
+4. ટૂંકો, સ્પષ્ટ અને સુંદર ફોર્મેટ કરેલો ગુજરાતી પ્રતિસાદ આપો. નમ્ર અને ઉત્સવના ઇમોજીસ (👑, 🚗, 💐, ✨) નો ઉપયોગ કરો.`;
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
@@ -433,27 +433,27 @@ Guidelines:
     const userMsg = message.toLowerCase();
     let reply = '';
     
-    if (userMsg.includes('hello') || userMsg.includes('hi') || userMsg.includes('hey')) {
-      reply = `👑 **Pranam! Welcome to Royal Wedding Cars Gujarat.** 👑\n\nI am your dedicated Wedding Transit Concierge. It is my absolute honor to assist you in selecting the perfect chariot for your wedding celebrations. \n\nWould you prefer a modern masterpiece like the **Rolls-Royce Phantom VIII** 🚗, or does your heart lean towards a timeless vintage beauty like our **1952 Vintage Bentley** 🌟? Let me know how I can elevate your ceremony!`;
-    } else if (userMsg.includes('price') || userMsg.includes('cost') || userMsg.includes('rate') || userMsg.includes('rent')) {
-      reply = `✨ **Imperial Fleet Rental Tariff (per 8-Hour Block):** ✨\n\n• **Rolls-Royce Phantom VIII**: ₹75,000\n• **Mercedes-Maybach S-Class**: ₹55,000\n• **Vintage Bentley (1952)**: ₹45,000\n• **Range Rover Autobiography**: ₹60,000\n• **Mahindra Thar Convertible**: ₹15,000\n\nAll rentals include professional chauffeur services, fuel, and standard royal floral decorations! Which fleet matches your wedding theme?`;
-    } else if (userMsg.includes('vintage') || userMsg.includes('classic') || userMsg.includes('old')) {
-      reply = `💐 **Timeless Classics for a Royal Entry** 💐\n\nWe offer two spectacular heritage options:\n1. **Vintage Bentley Mark VI (1952)** in Ivory White (₹45,000) - beautiful for the bride & groom.\n2. **Vintage Ford Model A Roadster (1930)** in Crimson Red & Gold (₹50,000) - an open-air convertible that makes the Groom's *Baraat* entry truly unforgettable!\n\nWould you like me to reserve one of these heritage cars for your date?`;
-    } else if (userMsg.includes('book') || userMsg.includes('reserve') || userMsg.includes('rent')) {
+    if (userMsg.includes('hello') || userMsg.includes('hi') || userMsg.includes('hey') || userMsg.includes('નમસ્તે') || userMsg.includes('પ્રણામ')) {
+      reply = `👑 **પ્રણામ! રોયલ વેડિંગ કાર્સ ગુજરાતમાં આપનું હાર્દિક સ્વાગત છે.** 👑\n\nહું આપનો સમર્પિત વેડિંગ ટ્રાન્સિટ દ્વારપાળ છું. આપના લગ્ન મહોત્સવને શાહી બનાવવા માટે યોગ્ય રથ પસંદ કરવામાં આપને મદદ કરવી એ મારું પરમ સૌભાગ્ય છે. \n\nશું આપ **રોલ્સ-રોયસ ફેન્ટમ** 🚗 જેવી ભવ્ય આધુનિક ગાડી પસંદ કરશો, અથવા આપનું મન **૧૯૫૨ વિન્ટેજ બેન્ટલી** 🌟 જેવી સદાબહાર ક્લાસિક સવારી તરફ નમે છે? આપની પસંદગી જણાવો!`;
+    } else if (userMsg.includes('price') || userMsg.includes('cost') || userMsg.includes('rate') || userMsg.includes('rent') || userMsg.includes('કિંમત') || userMsg.includes('ભાડું')) {
+      reply = `✨ **શાહી ફ્લીટ બુકિંગ ભાડું (૮ કલાક માટે):** ✨\n\n• **રોલ્સ-રોયસ ફેન્ટમ VIII**: ₹૭૫,૦૦૦\n• **મર્સિડીઝ-માયબેક એસ-ક્લાસ**: ₹૫૫,૦૦૦\n• **વિન્ટેજ બેન્ટલી (૧૯૫૨)**: ₹૪૫,૦૦૦\n• **રેન્જ રોવર ઓટોબાયોગ્રાફી**: ₹૬૦,૦૦૦\n• **મહિન્દ્રા થાર કન્વર્ટિબલ**: ₹૧૫,૦૦૦\n\nતમામ બુકિંગમાં પ્રોફેશનલ ડ્રાઇવર, બળતણ (ઇંધણ) અને શાહી ફૂલોની સજાવટ પહેલેથી જ સામેલ છે! આપના શુભ પ્રસંગ માટે કઈ ગાડી અનુકૂળ રહેશે?`;
+    } else if (userMsg.includes('vintage') || userMsg.includes('classic') || userMsg.includes('old') || userMsg.includes('વિન્ટેજ') || userMsg.includes('જુની')) {
+      reply = `💐 **રાજવી એન્ટ્રી માટે અતિ સુંદર વિન્ટેજ સવારી** 💐\n\nઅમારી પાસે બે શાનદાર વિન્ટેજ વિકલ્પો છે:\n૧. **વિન્ટેજ બેન્ટલી માર્ક VI (૧૯૫૨)** સફેદ રંગમાં (₹૪૫,૦૦૦) - વરરાજા અને કન્યા માટે અતિ પ્રીમિયમ લુક.\n૨. **વિન્ટેજ ફોર્ડ મોડલ A રોડસ્ટર (૧૯૩૦)** લાલ અને સોનેરી કલરમાં (₹૫૦,૦૦૦) - વરઘોડામાં શાહી એન્ટ્રી માટે ઓપન-એર ડ્રાઈવ!\n\nશું હું આપના માટે આમાંથી કોઈ વિન્ટેજ ગાડી બુક કરું?`;
+    } else if (userMsg.includes('book') || userMsg.includes('reserve') || userMsg.includes('rent') || userMsg.includes('બુક') || userMsg.includes('નક્કી')) {
       const mockBookingResult = executeDraftBooking({
         carName: 'Rolls-Royce Phantom VIII',
-        customerName: 'Guest of Honor',
+        customerName: 'માનનીય મહેમાન',
         weddingDate: '2026-11-22',
-        pickupLocation: 'Vastrapur, Ahmedabad',
-        destination: 'Royal Palace, Ahmedabad'
+        pickupLocation: 'વસ્ત્રાપુર, અમદાવાદ',
+        destination: 'રોયલ પેલેસ, અમદાવાદ'
       });
       if (mockBookingResult.success) {
-        reply = `🚗 **Reservation Drafted via Concierge!** 🚗\n\nI have drafted a booking for the prestigious **Rolls-Royce Phantom VIII** (₹75,000) for **Guest of Honor** on **2026-11-22**. You can view the checkout portal, make the UPI transfer, and upload your receipt to secure your booking instantly!`;
+        reply = `🚗 **બુકિંગનો ડ્રાફ્ટ સફળતાપૂર્વક તૈયાર થયો છે!** 🚗\n\nમેં આપના વતી **Rolls-Royce Phantom VIII** (₹૭૫,૦૦૦) માટે **૨૦૨૬-૧૧-૨૨** ની તારીખે **માનનીય મહેમાન** ના નામે બુકિંગ નોંધ્યું છે. આપ ચેકઆઉટ વિઝાર્ડમાં જઈને આ બુકિંગ પૂર્ણ કરી શકો છો!`;
       } else {
-        reply = `I would love to help you draft your booking, but: ${mockBookingResult.error}`;
+        reply = `હું બુકિંગ રજીસ્ટર કરવા માંગતો હતો, પરંતુ: ${mockBookingResult.error}`;
       }
     } else {
-      reply = `It would be my absolute pleasure to assist with your wedding transit schedule! We serve all major districts in Gujarat, from Ahmedabad to Kutch. Tell me: are you planning a grand traditional entry, or looking for premium executive transit for VIP guests? 👑`;
+      reply = `આપના શુભ પ્રસંગના પરિવહનમાં આપને મદદ કરવી એ મારો લ્હાવો છે! અમે અમદાવાદથી લઈને સુરત અને રાજકોટ સુધી સમગ્ર ગુજરાતમાં સેવા આપીએ છીએ. આપ કેવા પ્રકારની સવારી શોધી રહ્યા છો તે મને ગુજરાતીમાં જણાવો 👑`;
     }
     
     setTimeout(() => {
@@ -493,19 +493,19 @@ Guidelines:
         
         if (bookingResult.success) {
           res.json({
-            reply: `🚗 **Royal Booking Created!** 🚗\n\nI have successfully drafted a booking for **${args.carName}** for the auspicious date of **${args.weddingDate}**.\n\n- **Client**: ${args.customerName}\n- **Pickup**: ${args.pickupLocation}\n- **Venue**: ${args.destination}\n- **Tariff**: ${dbState.settings.currencySymbol}${bookingResult.amount}\n\nPlease proceed to the Booking wizard to complete your secure UPI payment!`,
+            reply: `🚗 **શાહી બુકિંગ ડ્રાફ્ટ તૈયાર છે!** 🚗\n\nમેં સફળતાપૂર્વક આપના વતી **${args.carName}** નું બુકિંગ **${args.weddingDate}** ના શુભ દિવસે નોંધી લીધું છે.\n\n- **ગ્રાહક**: ${args.customerName}\n- **પિકઅપ સ્થાન**: ${args.pickupLocation}\n- **લગ્ન સ્થળ**: ${args.destination}\n- **ભાડું**: ${dbState.settings.currencySymbol}${bookingResult.amount}\n\nકૃપા કરીને બુકિંગ વિઝાર્ડ ખોલીને આપનું સુરક્ષિત UPI પેમેન્ટ પૂરું કરો!`,
             bookingDrafted: true
           });
         } else {
           res.json({
-            reply: `⚠️ I attempted to draft a booking, but: ${bookingResult.error}. Please adjust the vehicle name or date!`
+            reply: `⚠️ બુકિંગ સબમિટ કરવામાં સમસ્યા આવી: ${bookingResult.error}. કૃપા કરીને વાહનનું નામ કે તારીખ તપાસો!`
           });
         }
         return;
       }
     }
 
-    res.json({ reply: replyText || "My apologies, but my connection momentarily wavered. How else may I assist you with your luxury transportation search?" });
+    res.json({ reply: replyText || "માફ કરશો, સંપર્ક સાધવામાં થોડી ક્ષતિ થઈ છે. આપને લક્ઝરી વાહન બુકિંગમાં હું કઈ રીતે મદદ કરું?" });
   } catch (error: any) {
     console.error('Gemini AI API Error:', error);
     res.status(500).json({ error: 'Failed to generate wedding car advice.' });

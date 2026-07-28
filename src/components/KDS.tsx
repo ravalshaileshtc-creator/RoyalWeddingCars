@@ -6,6 +6,59 @@ interface KDSProps {
   lang: 'EN' | 'GUJ' | 'HIN';
 }
 
+// Complete translation mapping for all database catalogs
+const TRANS_DICT: Record<string, { GUJ: string; HIN: string }> = {
+  // Car Names
+  "Rolls-Royce Phantom VIII": { GUJ: "રોલ્સ-રોયસ ફેન્ટમ VIII", HIN: "रोल्स-रॉयस फैंटम VIII" },
+  "Mercedes-Maybach S-Class": { GUJ: "મર્સિડીઝ-માયબેક એસ-ક્લાસ", HIN: "मर्सिडीज-मायबाक एस-क्लास" },
+  "Vintage Bentley Mark VI (1952)": { GUJ: "વિન્ટેજ બેન્ટલી માર્ક VI (૧૯૫૨)", HIN: "विंटेज बेंटले मार्क VI (1952)" },
+  "BMW 7 Series LCI": { GUJ: "બીએમડબલ્યુ ૭ સીરીઝ એલસીઆઈ", HIN: "बीएमडब्ल्यू 7 सीरीज एलसीआई" },
+  "Audi A8 L Horch Edition": { GUJ: "ઓડી એ૮ એલ હોર્ચ એડિશન", HIN: "ऑडी ए8 एल हॉर्च एडिशन" },
+  "Jaguar XF Luxury Sport": { GUJ: "જેગુઆર એક્સએફ લક્ઝરી સ્પોર્ટ", HIN: "जगुआर एक्सएफ लक्जरी स्पोर्ट" },
+  "Range Rover Autobiography LWB": { GUJ: "રેન્જ રોવર ઓટોબાયોગ્રાફી એલડબલ્યુબી", HIN: "रेंज रोवर ऑटोबायोग्राफी एलडब्ल्यूबी" },
+  "Toyota Fortuner Legender": { GUJ: "ટોયોટા ફોર્ચ્યુનર લેજેન્ડર", HIN: "टोयोटा फॉर्च्यूनर लेजेंडर" },
+  "Mahindra Thar Convertible 4x4": { GUJ: "મહિન્દ્રા થાર કન્વર્ટિબલ ૪x૪", HIN: "महिंद्रा थार कन्वर्टिबल 4x4" },
+  "Vintage Ford Model A Roadster (1930)": { GUJ: "વિન્ટેજ ફોર્ડ મોડલ એ રોડસ્ટર (૧૯૩૦)", HIN: "विंटेज फोर्ड मॉडल ए रोडस्टर (1930)" },
+
+  // Types / Segments
+  "Rolls-Royce": { GUJ: "રોલ્સ-રોયસ", HIN: "रोल्स-रॉयस" },
+  "Mercedes Maybach": { GUJ: "મર્સિડીઝ માયબેક", HIN: "मर्सिडीज मायबाक" },
+  "Vintage": { GUJ: "વિન્ટેજ ક્લાસિક", HIN: "विंटेज क्लासिक" },
+  "BMW 7 Series": { GUJ: "બીએમડબલ્યુ ૭ સીરીઝ", HIN: "बीएमडब्ल्यू 7 सीरीज" },
+  "Audi A8": { GUJ: "ઓડી એ૮", HIN: "ऑडी ए8" },
+  "Jaguar": { GUJ: "જેગુઆર", HIN: "जगुआर" },
+  "Range Rover": { GUJ: "રેન્જ રોવર", HIN: "रेंज रोवर" },
+  "Toyota Fortuner": { GUJ: "ટોયોટા ફોર્ચ્યુનર", HIN: "टोयोटा फॉर्च्यूनर" },
+  "Mahindra Thar": { GUJ: "મહિન્દ્રા થાર", HIN: "महिंद्रा थार" },
+  "Vintage Open Cars": { GUJ: "વિન્ટેજ ઓપન કાર", HIN: "विंटेज ओपन कार" },
+
+  // Districts
+  "Ahmedabad": { GUJ: "અમદાવાદ", HIN: "अहमदाबाद" },
+  "Surat": { GUJ: "સુરત", HIN: "सूरत" },
+  "Rajkot": { GUJ: "રાજકોટ", HIN: "राजकोट" },
+  "Vadodara": { GUJ: "વડોદરા", HIN: "वडोदरा" },
+  "Gandhinagar": { GUJ: "ગાંધીનગર", HIN: "गांधीनगर" },
+  "Kutch": { GUJ: "કચ્છ", HIN: "कच्छ" },
+  "Bhavnagar": { GUJ: "ભાવનગર", HIN: "भावनगर" },
+  "Anand": { GUJ: "આણંદ", HIN: "आनंद" }
+};
+
+const translateText = (text: string, currentLang: 'EN' | 'GUJ' | 'HIN') => {
+  if (currentLang === 'EN' || !text) return text;
+  const cleanKey = text.replace(/ \(3D Custom Paint\)/g, '').replace(/ \(Custom Lacquer Paint\)/g, '').trim();
+  const match = TRANS_DICT[cleanKey];
+  if (match && match[currentLang]) {
+    let result = match[currentLang];
+    if (text.includes('(3D Custom Paint)')) {
+      result += currentLang === 'GUJ' ? ' (૩ડી કસ્ટમ પેન્ટ)' : ' (3D कस्टम पेंट)';
+    } else if (text.includes('(Custom Lacquer Paint)')) {
+      result += currentLang === 'GUJ' ? ' (કસ્ટમ લેકર પેન્ટ)' : ' (कस्टम लैकर पेंट)';
+    }
+    return result;
+  }
+  return text;
+};
+
 export default function KDS({ dbState, lang }: KDSProps) {
   const [activeOwnerId] = useState('owner-vip-transit'); // Simulating Gujarat Royal Transports owner
   const ownerCars = dbState.cars.filter(c => c.ownerId === activeOwnerId);
@@ -286,12 +339,12 @@ export default function KDS({ dbState, lang }: KDSProps) {
               >
                 <img 
                   src={car.image} 
-                  alt={car.name}
+                  alt={translateText(car.name, lang)}
                   className="w-16 h-16 rounded-xl object-cover border border-slate-800"
                 />
                 <div className="flex-1 min-w-0">
-                  <h5 className="font-serif font-bold text-slate-200 text-sm truncate">{car.name}</h5>
-                  <p className="text-slate-400 text-xs mt-0.5">{car.type} • {car.district}</p>
+                  <h5 className="font-serif font-bold text-slate-200 text-sm truncate">{translateText(car.name, lang)}</h5>
+                  <p className="text-slate-400 text-xs mt-0.5">{translateText(car.type, lang)} • {translateText(car.district, lang)}</p>
                   <p className="text-[10px] text-slate-500 font-mono mt-1">ID: {car.id}</p>
                 </div>
                 <div className="text-right">
@@ -405,7 +458,7 @@ export default function KDS({ dbState, lang }: KDSProps) {
                   className="bg-slate-950 border border-slate-800 focus:border-[#F59E0B] rounded-xl px-3 py-2 text-xs text-slate-300 focus:outline-none cursor-pointer"
                 >
                   {dbState.districts.map(d => (
-                    <option key={d.name} value={d.name}>{d.name}</option>
+                    <option key={d.name} value={d.name}>{translateText(d.name, lang)}</option>
                   ))}
                 </select>
               </div>
@@ -440,7 +493,7 @@ export default function KDS({ dbState, lang }: KDSProps) {
                   value={newCarEngine}
                   onChange={(e) => setNewCarEngine(e.target.value)}
                   placeholder="e.g. 6.75L V12"
-                  className="bg-slate-950 border border-slate-800 focus:border-[#F59E0B] rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none transition-all"
+                  className="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none transition-all"
                 />
               </div>
 
@@ -451,7 +504,7 @@ export default function KDS({ dbState, lang }: KDSProps) {
                   value={newCarSeating}
                   onChange={(e) => setNewCarSeating(e.target.value)}
                   placeholder="e.g. 4 Seats"
-                  className="bg-slate-950 border border-slate-800 focus:border-[#F59E0B] rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none transition-all"
+                  className="bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-200 focus:outline-none transition-all"
                 />
               </div>
             </div>
@@ -490,7 +543,7 @@ export default function KDS({ dbState, lang }: KDSProps) {
               <div className="flex flex-wrap gap-1.5 mt-2">
                 {newCarFeatures.map((feat, idx) => (
                   <span key={idx} className="bg-slate-900 border border-slate-800 rounded-full px-2.5 py-0.5 text-[10px] text-[#F59E0B]">
-                    {feat}
+                    {translateText(feat, lang)}
                   </span>
                 ))}
               </div>
@@ -525,7 +578,7 @@ export default function KDS({ dbState, lang }: KDSProps) {
               {dbState.bookings.filter(b => ownerCars.some(oc => oc.id === b.carId)).map(book => (
                 <tr key={book.id} className="border-b border-slate-850 hover:bg-slate-900/10">
                   <td className="py-4 font-semibold text-slate-300">{book.weddingDate}</td>
-                  <td className="py-4 font-serif font-bold text-[#F59E0B]">{book.carName}</td>
+                  <td className="py-4 font-serif font-bold text-[#F59E0B]">{translateText(book.carName, lang)}</td>
                   <td className="py-4 text-slate-300">
                     <p className="font-semibold">{book.customerName}</p>
                     <p className="text-[10px] text-slate-500 mt-0.5">{book.customerPhone}</p>

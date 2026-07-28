@@ -6,6 +6,41 @@ interface AdminDashboardProps {
   lang: 'EN' | 'GUJ' | 'HIN';
 }
 
+// Complete translation mapping for all database catalogs
+const TRANS_DICT: Record<string, { GUJ: string; HIN: string }> = {
+  // Car Names
+  "Rolls-Royce Phantom VIII": { GUJ: "રોલ્સ-રોયસ ફેન્ટમ VIII", HIN: "रोल्स-रॉयस फैंटम VIII" },
+  "Mercedes-Maybach S-Class": { GUJ: "મર્સિડીઝ-માયબેક એસ-ક્લાસ", HIN: "मर्सिडीज-मायबाक एस-क्लास" },
+  "Vintage Bentley Mark VI (1952)": { GUJ: "વિન્ટેજ બેન્ટલી માર્ક VI (૧૯૫૨)", HIN: "विंटेज बेंटले मार्क VI (1952)" },
+  "BMW 7 Series LCI": { GUJ: "બીએમડબલ્યુ ૭ સીરીઝ એલસીઆઈ", HIN: "बीएमडब्ल्यू 7 सीरीज एलसीआई" },
+  "Audi A8 L Horch Edition": { GUJ: "ઓડી એ૮ એલ હોર્ચ એડિશન", HIN: "ऑडी ए8 एल हॉर्च एडिशन" },
+  "Jaguar XF Luxury Sport": { GUJ: "જેગુઆર એક્સએફ લક્ઝરી સ્પોર્ટ", HIN: "जगुआर एक्सएफ लक्जरी स्पोर्ट" },
+  "Range Rover Autobiography LWB": { GUJ: "રેન્જ રોવર ઓટોબાયોગ્રાફી એલડબલ્યુબી", HIN: "रेंज रोवर ऑटोबायोग्राफी एलडब्ल्यूबी" },
+  "Toyota Fortuner Legender": { GUJ: "ટોયોટા ફોર્ચ્યુનર લેજેન્ડર", HIN: "टोयोटा फॉर्च्यूनर लेजेंडर" },
+  "Mahindra Thar Convertible 4x4": { GUJ: "મહિન્દ્રા થાર કન્વર્ટિબલ ૪x૪", HIN: "महिंद्रा थार कन्वर्टिबल 4x4" },
+  "Vintage Ford Model A Roadster (1930)": { GUJ: "વિન્ટેજ ફોર્ડ મોડલ એ રોડસ્ટર (૧૯૩૦)", HIN: "विंटेज फोर्ड मॉडल ए रोडस्टर (1930)" },
+
+  // Districts
+  "Ahmedabad": { GUJ: "અમદાવાદ", HIN: "अहमदाबाद" },
+  "Surat": { GUJ: "સુરત", HIN: "सूरत" },
+  "Rajkot": { GUJ: "રાજકોટ", HIN: "राजकोट" },
+  "Vadodara": { GUJ: "વડોદરા", HIN: "वडोदरा" },
+  "Gandhinagar": { GUJ: "ગાંધીનગર", HIN: "गांधीनगर" },
+  "Kutch": { GUJ: "કચ્છ", HIN: "कच्छ" },
+  "Bhavnagar": { GUJ: "ભાવનગર", HIN: "भावनगर" },
+  "Anand": { GUJ: "આણંદ", HIN: "आनंद" }
+};
+
+const translateText = (text: string, currentLang: 'EN' | 'GUJ' | 'HIN') => {
+  if (currentLang === 'EN' || !text) return text;
+  const cleanKey = text.replace(/ \(3D Custom Paint\)/g, '').replace(/ \(Custom Lacquer Paint\)/g, '').trim();
+  const match = TRANS_DICT[cleanKey];
+  if (match && match[currentLang]) {
+    return match[currentLang];
+  }
+  return text;
+};
+
 export default function AdminDashboard({ dbState, lang }: AdminDashboardProps) {
   const [selectedReceiptUrl, setSelectedReceiptUrl] = useState<string | null>(null);
 
@@ -33,6 +68,17 @@ export default function AdminDashboard({ dbState, lang }: AdminDashboardProps) {
       console.error(err);
       alert('Could not reject reservation.');
     }
+  };
+
+  const translateLocation = (locStr: string, currentLang: 'EN' | 'GUJ' | 'HIN') => {
+    if (currentLang === 'EN') return locStr;
+    const parts = locStr.split(',');
+    if (parts.length > 1) {
+      const addr = parts[0];
+      const dist = parts[1].trim();
+      return `${addr}, ${translateText(dist, currentLang)}`;
+    }
+    return locStr;
   };
 
   const t = {
@@ -179,7 +225,7 @@ export default function AdminDashboard({ dbState, lang }: AdminDashboardProps) {
                       <p className="font-semibold text-slate-200">{book.customerName}</p>
                       <p className="text-[10px] text-slate-500 mt-0.5">{book.customerPhone}</p>
                     </td>
-                    <td className="py-4 font-serif font-bold text-[#F59E0B]">{book.carName}</td>
+                    <td className="py-4 font-serif font-bold text-[#F59E0B]">{translateText(book.carName, lang)}</td>
                     <td className="py-4 text-slate-400">{book.weddingDate}</td>
                     <td className="py-4">
                       {book.receiptUrl ? (
@@ -241,11 +287,11 @@ export default function AdminDashboard({ dbState, lang }: AdminDashboardProps) {
                     <p className="font-semibold text-slate-300">{book.customerName}</p>
                     <p className="text-[10px] text-slate-500 mt-0.5">{book.customerPhone}</p>
                   </td>
-                  <td className="py-4 font-serif font-bold text-[#F59E0B]">{book.carName}</td>
+                  <td className="py-4 font-serif font-bold text-[#F59E0B]">{translateText(book.carName, lang)}</td>
                   <td className="py-4 text-slate-400">{book.weddingDate}</td>
                   <td className="py-4 text-slate-400 truncate max-w-[150px]">
-                    <p className="font-semibold text-slate-300">{book.pickupLocation.split(',')[0]}</p>
-                    <p className="text-[10px] text-slate-500 mt-0.5">➡️ {book.destination.split(',')[0]}</p>
+                    <p className="font-semibold text-slate-300">{translateLocation(book.pickupLocation, lang).split(',')[0]}</p>
+                    <p className="text-[10px] text-slate-500 mt-0.5">➡️ {translateLocation(book.destination, lang).split(',')[0]}</p>
                   </td>
                   <td className="py-4">
                     <span className={`inline-block text-[9px] uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${

@@ -9,6 +9,143 @@ interface CustomerDashboardProps {
   onOpenBooking: () => void;
 }
 
+// Complete translation mapping for all database catalogs
+const TRANS_DICT: Record<string, { GUJ: string; HIN: string }> = {
+  // Car Names
+  "Rolls-Royce Phantom VIII": { GUJ: "રોલ્સ-રોયસ ફેન્ટમ VIII", HIN: "रोल्स-रॉयस फैंटम VIII" },
+  "Mercedes-Maybach S-Class": { GUJ: "મર્સિડીઝ-માયબેક એસ-ક્લાસ", HIN: "मर्सिडीज-मायबाक एस-क्लास" },
+  "Vintage Bentley Mark VI (1952)": { GUJ: "વિન્ટેજ બેન્ટલી માર્ક VI (૧૯૫૨)", HIN: "विंटेज बेंटले मार्क VI (1952)" },
+  "BMW 7 Series LCI": { GUJ: "બીએમડબલ્યુ ૭ સીરીઝ એલસીઆઈ", HIN: "बीएमडब्ल्यू 7 सीरीज एलसीआई" },
+  "Audi A8 L Horch Edition": { GUJ: "ઓડી એ૮ એલ હોર્ચ એડિશન", HIN: "ऑडी ए8 एल हॉर्च एडिशन" },
+  "Jaguar XF Luxury Sport": { GUJ: "જેગુઆર એક્સએફ લક્ઝરી સ્પોર્ટ", HIN: "जगुआर एक्सएफ लक्जरी स्पोर्ट" },
+  "Range Rover Autobiography LWB": { GUJ: "રેન્જ રોવર ઓટોબાયોગ્રાફી એલડબલ્યુબી", HIN: "रेंज रोवर ऑटोबायोग्राफी एलडब्ल्यूबी" },
+  "Toyota Fortuner Legender": { GUJ: "ટોયોટા ફોર્ચ્યુનર લેજેન્ડર", HIN: "टोयोटा फॉर्च्यूनर लेजेंडर" },
+  "Mahindra Thar Convertible 4x4": { GUJ: "મહિન્દ્રા થાર કન્વર્ટિબલ ૪x૪", HIN: "महिंद्रा थार कन्वर्टिबल 4x4" },
+  "Vintage Ford Model A Roadster (1930)": { GUJ: "વિન્ટેજ ફોર્ડ મોડલ એ રોડસ્ટર (૧૯૩૦)", HIN: "विंटेज फोर्ड मॉडल ए रोडस्टर (1930)" },
+
+  // Types / Segments
+  "Rolls-Royce": { GUJ: "રોલ્સ-રોયસ", HIN: "रोल्स-रॉयस" },
+  "Mercedes Maybach": { GUJ: "મર્સિડીઝ માયબેક", HIN: "मर्सिडीज मायबाक" },
+  "Vintage": { GUJ: "વિન્ટેજ ક્લાસિક", HIN: "विंटेज क्लासिक" },
+  "BMW 7 Series": { GUJ: "બીએમડબલ્યુ ૭ સીરીઝ", HIN: "बीएमडब्ल्यू 7 सीरीज" },
+  "Audi A8": { GUJ: "ઓડી એ૮", HIN: "ऑडी ए8" },
+  "Jaguar": { GUJ: "જેગુઆર", HIN: "जगुआर" },
+  "Range Rover": { GUJ: "રેન્જ રોવર", HIN: "रेंज रोवर" },
+  "Toyota Fortuner": { GUJ: "ટોયોટા ફોર્ચ્યુનર", HIN: "टोयोटा फॉर्च्यूनर" },
+  "Mahindra Thar": { GUJ: "મહિન્દ્રા થાર", HIN: "महिंद्रा थार" },
+  "Vintage Open Cars": { GUJ: "વિન્ટેજ ઓપન કાર", HIN: "विंटेज ओपन कार" },
+
+  // Districts
+  "Ahmedabad": { GUJ: "અમદાવાદ", HIN: "अहमदाबाद" },
+  "Surat": { GUJ: "સુરત", HIN: "सूरत" },
+  "Rajkot": { GUJ: "રાજકોટ", HIN: "राजकोट" },
+  "Vadodara": { GUJ: "વડોદરા", HIN: "वडोदरा" },
+  "Gandhinagar": { GUJ: "ગાંધીનગર", HIN: "गांधीनगर" },
+  "Kutch": { GUJ: "કચ્છ", HIN: "कच्छ" },
+  "Bhavnagar": { GUJ: "ભાવનગર", HIN: "भावनगर" },
+  "Anand": { GUJ: "આણંદ", HIN: "आनंद" },
+
+  // Engines
+  "6.75L twin-turbo V12": { GUJ: "૬.૭૫ લિટર ટ્વિન-ટર્બો V12", HIN: "6.75 लीटर ट्विन-टर्बो V12" },
+  "4.0L V8 Biturbo with EQ Boost": { GUJ: "૪.૦ લિટર V8 બિટર્બો ઈક્યુ બૂસ્ટ સાથે", HIN: "4.0 लीटर V8 बिटर्बो ईक्यू बूस्ट के साथ" },
+  "4.6L Straight-Six Heritage Engine": { GUJ: "૪.૬ લિટર સ્ટ્રેટ-સિક્સ હેરિટેજ એન્જિન", HIN: "4.6 लीटर स्ट्रेट-सिक्स हेरिटेज इंजन" },
+  "3.0L Turbo Inline-6": { GUJ: "૩.૦ લિટર ટર્બો ઇનલાઇન-૬", HIN: "3.0 लीटर टर्बो इनलाइन-6" },
+  "3.0L V6 Turbo TFSI": { GUJ: "૩.૦ લિટર V6 ટર્બો TFSI", HIN: "3.0 लीटर V6 टर्बो TFSI" },
+  "2.0L Turbocharged Petrol": { GUJ: "૨.૦ લિટર ટર્બોચાર્જ્ડ પેટ્રોલ", HIN: "2.0 लीटर टर्बोचार्ज्ड पेट्रोल" },
+  "4.4L Twin-Turbo V8": { GUJ: "૪.૪ લિટર ટ્વિન-ટર્બો V8", HIN: "4.4 लीटर ट्विन-टर्बो V8" },
+  "2.8L Diesel Turbo": { GUJ: "૨.૮ લિટર ડીઝલ ટર્બો", HIN: "2.8 लीटर डीजल टर्बो" },
+  "2.0L mStallion TGDi Petrol": { GUJ: "૨.૦ લિટર એમસ્ટેલિયન જીડીઆઈ પેટ્રોલ", HIN: "2.0 लीटर एमस्टैलियन जीडीआई पेट्रोल" },
+  "3.3L Vintage Inline-4": { GUJ: "૩.૩ લિટર વિન્ટેજ ઇનલાઇન-૪", HIN: "3.3 लीटर विंटेज इनलाइन-4" },
+
+  // Seating
+  "4 Seats (Rear Suite)": { GUJ: "૪ બેઠકો (શાહી રીઅર સ્યુટ)", HIN: "4 सीटें (शाही रियर सुइट)" },
+  "4 Seats (First Class Cabin)": { GUJ: "૪ બેઠકો (ફર્સ્ટ ક્લાસ કેબિન)", HIN: "4 सीटें (फर्स्ट क्लास केबिन)" },
+  "4 Seats (Classic Leather)": { GUJ: "૪ બેઠકો (ક્લાસિક લેધર)", HIN: "4 सीटें (क्लासिक लेदर)" },
+  "5 Seats (Luxury Lounge)": { GUJ: "૫ બેઠકો (લક્ઝરી લાઉન્જ)", HIN: "5 सीटें (लक्जरी लाउंज)" },
+  "4 Seats (Lounge Seating)": { GUJ: "૪ બેઠકો (લાઉન્જ સોફા)", HIN: "4 सीटें (लाउंज सोफा)" },
+  "5 Seats (Ebony Leather)": { GUJ: "૫ બેઠકો (એબોની લેધર)", HIN: "5 सीटें (एबोनी लेदर)" },
+  "5 Seats (Semi-Aniline Leather)": { GUJ: "૫ બેઠકો (સેમી-એનિલિન લેધર)", HIN: "5 सीटें (सेमी-एनीलिन लेदर)" },
+  "7 Seats (Dual Tone Black-Maroon)": { GUJ: "૭ બેઠકો (બ્લેક-મરૂન)", HIN: "7 सीटें (ब्लैक-मरून)" },
+  "4 Seats (Open Top)": { GUJ: "૪ બેઠકો (ઓપન ટોપ)", HIN: "4 सीटें (Open Top)" },
+  "2 Seats (Coupe Rumble Seat)": { GUJ: "૨ બેઠકો (શાહી ઓપન સિટ)", HIN: "2 सीटें (शाही ओपन सीट)" },
+
+  // Colors
+  "Royal Maroon & Gold Dual Tone": { GUJ: "શાહી મરૂન અને ગોલ્ડ ડ્યુઅલ ટોન", HIN: "शाही मरून और गोल्ड डुअल टोन" },
+  "Obsidian Black Metallic": { GUJ: "ઓબ્સિડિયન બ્લેક મેટાલિક", HIN: "ऑब्सीडियन ब्लैक मेटैलिक" },
+  "Imperial Ivory White": { GUJ: "શાહી હાથીદાંત સફેદ", HIN: "शाही हाथीदांत सफेद" },
+  "Mineral White Metallic": { GUJ: "મિનરલ વ્હાઇટ મેટાલિક", HIN: "मिनरल व्हाइट मेटैलिक" },
+  "Sartorial Grey Metallic": { GUJ: "શાહી ગ્રે મેટાલિક", HIN: "शाही ग्रे मेटैलिक" },
+  "Fuji White": { GUJ: "ફુજી વ્હાઇટ ક્લાસિક", HIN: "फुजी व्हाइट क्लासिक" },
+  "Champagne Satin Gold": { GUJ: "શાહી શેમ્પેન સેટીન ગોલ્ડ", HIN: "शाही शैंपेन सैटिन गोल्ड" },
+  "Pearl White with Black Roof": { GUJ: "મોતી સફેદ (કાળા રૂફ સાથે)", HIN: "मोती सफेद (काली छत के साथ)" },
+  "Rocky Beige Metallic": { GUJ: "રોકી બેજ મેટાલિક", HIN: "रॉकी बेज मेटैलिक" },
+  "Royal Crimson Red & Gold": { GUJ: "શાહી લાલ અને સોનેરી ટ્રીમ", HIN: "शाही लाल और सुनहरी ट्रिम" },
+
+  // Owners
+  "Gujarat Royal Transports": { GUJ: "ગુજરાત રોયલ ટ્રાન્સપોર્ટ્સ", HIN: "गुजरात रॉयल ट्रांसपोर्ट्स" },
+  "Kathiawar Classic Motors": { GUJ: "કાઠિયાવાડ ક્લાસિક મોટર્સ", HIN: "काठियावाड़ क्लासिक मोटर्स" },
+  "Vardhaman Luxury Fleet": { GUJ: "વર્ધમાન લક્ઝરી ફ્લીટ", HIN: "वर्धमान लक्जरी फ्लीट" },
+  "Saurashtra Adventure Rides": { GUJ: "સૌરાષ્ટ્ર એડવેન્ચર રાઇડ્સ", HIN: "सौराष्ट्र एडवेंचर राइड्स" },
+
+  // Features
+  "Starlight Headliner": { GUJ: "સ્ટારલાઇટ છત (રૂફ)", HIN: "स्टारलाइट छत (रूफ)" },
+  "Rear Champagne Fridge": { GUJ: "રેફ્રિજરેટર સેટ (પાછળ)", HIN: "रेफ्रिजरेटर सेट (पीछे)" },
+  "Plush Lambswool Carpets": { GUJ: "રેશમી ઉનના શાહી ગાલીચા", HIN: "रेशमी ऊनी कालीन" },
+  "Flower Garlands Included": { GUJ: "તાજા ફૂલોની ડેકોરેશન સામેલ", HIN: "ताजे फूलों की सजावट शामिल" },
+  "Executive Reclining Seats": { GUJ: "રીકલાઈનીંગ સોફા સીટો", HIN: "रिक्लाइनिंग सोफा सीटें" },
+  "Hot Stone Massage": { GUJ: "હોટ સ્ટોન મસાજ સિસ્ટમ", HIN: "हॉट स्टोन मसाज सिस्टम" },
+  "Burmester 4D Sound": { GUJ: "બર્મિસ્ટર 4D સાઉન્ડ સિસ્ટમ", HIN: "बर्मिस्टर 4D साउंड सिस्टम" },
+  "Signature Wedding Decor": { GUJ: "શાહી લગ્ન સજાવટ ટ્રીમ", HIN: "शाही विवाह सजावट ट्रिम" },
+  "Teak Wood Dashboard": { GUJ: "સાગના લાકડાનું ડેશબોર્ડ", HIN: "सागौन की लकड़ी का डैशबोर्ड" },
+  "Heritage Chrome Grille": { GUJ: "હેરિટેજ ક્રોમ ફ્રન્ટ ગ્રિલ", HIN: "हेरिटेज क्रोम फ्रंट ग्रिल" },
+  "Classic White-Wall Tires": { GUJ: "હેરિટેજ વ્હાઇટ-વોલ ટાયર", HIN: "हेरिटेज व्हाइट-वॉल टायर" },
+  "Red Carpet Aisle Entry": { GUJ: "લાલ જાજમ વેલકમ એન્ટ્રી", HIN: "लाल कालीन वेलकम एंट्री" },
+  "Sky Lounge Panoramic Roof": { GUJ: "સ્કાય લાઉન્જ કાચનું રૂફ", HIN: "स्काई लाउंज कांच की छत" },
+  "Ambient Lighting": { GUJ: "શાહી રંગબેરંગી લાઈટ્સ", HIN: "शाही रंग-बिरंगी लाइट्स" },
+  "Rear Theater Screen": { GUJ: "પાછળ મોટી ટીવી સ્ક્રીન", HIN: "पीछे बड़ी टीवी स्क्रीन" },
+  "Premium Satin Ribbons": { GUJ: "પ્રીમિયમ સેટીન રીબન ડેકોર", HIN: "प्रीमियम सैटिन रिबन डेकोर" },
+  "Matrix LED Headlights": { GUJ: "મેટ્રિક્સ એલઇડી હેડલાઇટ્સ", HIN: "मैट्रिक्स एलईडी हेडलाइट्स" },
+  "Rear Seat Entertainment": { GUJ: "પાછળ એન્ટરટેઈનમેન્ટ ટીવી", HIN: "पीछे एंटरटेनमेंट टीवी" },
+  "Double Glazed Windows": { GUJ: "ડબલ અવાજરોધક ગ્લાસ વિન્ડો", HIN: "डबल ध्वनिरोधी ग्लास विंडो" },
+  "Fresh Jasmine Aromatherapy": { GUJ: "તાજા મોગરાની સુગંધિત કેબિન", HIN: "ताजे मोगरे की सुगंधित केबिन" },
+  "JaguarDrive Selector": { GUJ: "જેગુઆર ડ્રાઇવ ગિયર રોટર", HIN: "जगुआर ड्राइव गियर रोटर" },
+  "Meridian Sound System": { GUJ: "મેરિડિયન પ્રીમિયમ સાઉન્ડ", HIN: "मेरिडियन प्रीमियम साउंड" },
+  "Red Rose Hood Garland": { GUJ: "લાલ ગુલાબનો મોટો હાર", HIN: "लाल गुलाब का बड़ा हार" },
+  "Sporty Chrome Exhausts": { GUJ: "સ્પોર્ટી ડબલ ક્રોમ સાયલેન્સર", HIN: "स्पोर्टी डबल क्रोम साइलेंसर" },
+  "All-Wheel Drive command": { GUJ: "ફોર-વ્હીલ ડ્રાઇવ ઓફરોડ", HIN: "फोर-व्हील ड्राइव ऑफरोड" },
+  "Power Gesture Tailgate": { GUJ: "ઓટોમેટિક સેન્સર ડેકી", HIN: "ऑटोमैटिक सेंसर डिक्की" },
+  "Cabin Air Purification": { GUJ: "ઓટો એર પ્યુરિફાયર ફિલ્ટર", HIN: "ऑटो एयर प्यूरिफायर फ़िल्टर" },
+  "VIP Escort Package": { GUJ: "વીઆઈપી સેક્યુરિટી એસ્કોર્ટ", HIN: "VIP सिक्योरिटी एस्कॉर्ट" },
+  "Rugged Styling": { GUJ: "મજબૂત રફ એન્ડ ટફ બોડી", HIN: "मजबूत रफ एंड टफ बॉडी" },
+  "Sequential Turn Indicators": { GUJ: "એલઇડી ઇન્ડિકેટર લાઇટ્સ", HIN: "एलईडी इंडिकेटर लाइट्स" },
+  "Massive Road Presence": { GUJ: "જબરદસ્ત રોડ પ્રેઝન્સ", HIN: "जबरदस्त रोड प्रेजेंस" },
+  "Traditional Ribbon Bows": { GUJ: "પરંપરાગત રીબન ફ્લાવર ડેકોર", HIN: "पारंपरिक रिबन फ्लावर डेकोर" },
+  "Convertible Open Top": { GUJ: "કન્વર્ટિબલ ઓપન રૂફ સવારી", HIN: "कन्वर्टिबल ओपन रूफ सवारी" },
+  "Off-road 4WD setup": { GUJ: "પાવરફુલ 4x4 ઓફરોડિંગ", HIN: "पावरफुल 4x4 ऑफरोडिंग" },
+  "Premium Flower Vine Decor": { GUJ: "વેલાઓની સુંદર સજાવટ", HIN: "बेलों की सुंदर सजावट" },
+  "Perfect Bride & Groom Entry": { GUJ: "વર-કન્યાના પ્રવેશ માટે શ્રેષ્ઠ", HIN: "वर-वधू के प्रवेश के लिए सर्वश्रेष्ठ" },
+  "Open-air Roadster Cabin": { GUJ: "ખુલ્લી શાહી ક્લાસિક કેબિન", HIN: "खुली शाही क्लासिक केबिन" },
+  "Vintage Brass Bugle Horn": { GUJ: "પિત્તળનો શાહી હોર્ન", HIN: "पीतल का शाही हॉर्न" },
+  "Wood Spoke Wheels": { GUJ: "લાકડાના ક્લાસિક વ્હીલ્સ", HIN: "लकड़ी के क्लासिक व्हील्स" },
+  "Ideal for Groom Baraat Entry": { GUJ: "વરઘોડામાં એન્ટ્રી માટે ઉત્તમ", HIN: "बारात में एंट्री के लिए उत्तम" }
+};
+
+export const translateText = (text: string, currentLang: 'EN' | 'GUJ' | 'HIN') => {
+  if (currentLang === 'EN' || !text) return text;
+  const cleanKey = text.replace(/ \(3D Custom Paint\)/g, '').replace(/ \(Custom Lacquer Paint\)/g, '').trim();
+  const match = TRANS_DICT[cleanKey];
+  if (match && match[currentLang]) {
+    let result = match[currentLang];
+    if (text.includes('(3D Custom Paint)')) {
+      result += currentLang === 'GUJ' ? ' (૩ડી કસ્ટમ પેન્ટ)' : ' (3D कस्टम पेंट)';
+    } else if (text.includes('(Custom Lacquer Paint)')) {
+      result += currentLang === 'GUJ' ? ' (કસ્ટમ લેકર પેન્ટ)' : ' (कस्टम लैकर पेंट)';
+    }
+    return result;
+  }
+  return text;
+};
+
 export default function CustomerDashboard({ dbState, lang, initialOpenWizard = false }: CustomerDashboardProps) {
   const [selectedCar, setSelectedCar] = useState<Car>(dbState.cars[0]);
   const [showWizard, setShowWizard] = useState(initialOpenWizard);
@@ -77,7 +214,8 @@ export default function CustomerDashboard({ dbState, lang, initialOpenWizard = f
       successTitle: 'Royal Booking Requested!',
       successSub: 'Your reservation is sent to the fleet owner. Admin will verify your payment receipt shortly.',
       closeBtn: 'Close Workspace',
-      routeLine: 'Route Line Generated on Gujarat Map'
+      routeLine: 'Route Line Generated on Gujarat Map',
+      ownerPartner: 'Fleet Owner Partner'
     },
     GUJ: {
       heroSub: 'ઉત્સવોનું સર્વોચ્ચ શિખર',
@@ -114,7 +252,8 @@ export default function CustomerDashboard({ dbState, lang, initialOpenWizard = f
       successTitle: 'શાહી બુકિંગ વિનંતી મોકલાઈ!',
       successSub: 'તમારી વિનંતી ઓનરને મોકલવામાં આવી છે. એડમિન ટૂંક સમયમાં પાવતીની ચકાસણી કરશે.',
       closeBtn: 'બંધ કરો',
-      routeLine: 'ગુજરાત મેપ પર રૂટ લાઇન તૈયાર છે'
+      routeLine: 'ગુજરાત મેપ પર રૂટ લાઇન તૈયાર છે',
+      ownerPartner: 'ભાગીદાર ઓનર'
     },
     HIN: {
       heroSub: 'उत्सवों का सर्वोच्च शिखर',
@@ -134,7 +273,7 @@ export default function CustomerDashboard({ dbState, lang, initialOpenWizard = f
       featuresTitle: 'विशेष सजावट सुविधाएँ',
       exteriorBtn: 'बाहरी कैमरा',
       interiorBtn: 'केबिन कैमरा',
-      mapTitle: 'शाही नेटवर्क कवरेज',
+      mapTitle: 'शाही नेटवर्क केंटर',
       mapSub: 'गुजरात के सभी 33 जिलों में दुल्हा-दुल्हनों के लिए शाही सेवाएं',
       step1: 'चरण 1: मार्ग विवरण',
       step2: 'चरण 2: रॉयल होलोग्राम यूपीआई चेकआउट',
@@ -151,7 +290,8 @@ export default function CustomerDashboard({ dbState, lang, initialOpenWizard = f
       successTitle: 'शाही बुकिंग का अनुरोध भेजा गया!',
       successSub: 'आपका अनुरोध ओनर को भेज दिया गया है। एडमिन जल्द ही रसीद का सत्यापन करेंगे।',
       closeBtn: 'बंद करें',
-      routeLine: 'गुजरात मानचित्र पर मार्ग रेखा तैयार है'
+      routeLine: 'गुजरात मानचित्र पर मार्ग रेखा तैयार है',
+      ownerPartner: 'भागीदार मालिक'
     }
   }[lang];
 
@@ -447,14 +587,14 @@ export default function CustomerDashboard({ dbState, lang, initialOpenWizard = f
     mapGridGroup.add(mapMesh);
 
     const districtPins = [
-      { name: 'Ahmedabad', x: 0.4, z: 0.1, count: 32 },
-      { name: 'Surat', x: 0.9, z: 1.2, count: 18 },
-      { name: 'Rajkot', x: -0.8, z: 0.3, count: 12 },
-      { name: 'Vadodara', x: 0.8, z: 0.5, count: 15 },
-      { name: 'Gandhinagar', x: 0.5, z: -0.2, count: 8 },
+      { name: 'Ahmedabad', x: 0.4, z: -0.2, count: 32 },
+      { name: 'Surat', x: 1.0, z: 0.9, count: 18 },
+      { name: 'Rajkot', x: -0.8, z: 0.4, count: 12 },
+      { name: 'Vadodara', x: 0.8, z: 0.2, count: 15 },
+      { name: 'Gandhinagar', x: 0.6, z: -0.4, count: 8 },
       { name: 'Kutch', x: -1.6, z: -0.6, count: 6 },
-      { name: 'Bhavnagar', x: -0.1, z: 0.8, count: 7 },
-      { name: 'Anand', x: 0.6, z: 0.3, count: 10 }
+      { name: 'Bhavnagar', x: 0.0, z: 0.8, count: 7 },
+      { name: 'Anand', x: 0.6, z: 0.0, count: 10 }
     ];
 
     const pinGeo = new THREE.ConeGeometry(0.12, 0.32, 16);
@@ -708,7 +848,7 @@ export default function CustomerDashboard({ dbState, lang, initialOpenWizard = f
             >
               <img 
                 src={car.image} 
-                alt={car.name}
+                alt={translateText(car.name, lang)}
                 className="w-20 h-20 rounded-xl object-cover border border-slate-800"
               />
               <div className="flex-1 min-w-0">
@@ -719,8 +859,8 @@ export default function CustomerDashboard({ dbState, lang, initialOpenWizard = f
                 }`}>
                   {car.status === 'Available' ? t.available : t.booked}
                 </span>
-                <h4 className="font-serif font-bold text-slate-100 text-sm truncate">{car.name}</h4>
-                <p className="text-slate-400 text-xs mt-0.5 font-sans">{car.type} • {car.district}</p>
+                <h4 className="font-serif font-bold text-slate-100 text-sm truncate">{translateText(car.name, lang)}</h4>
+                <p className="text-slate-400 text-xs mt-0.5 font-sans">{translateText(car.type, lang)} • {translateText(car.district, lang)}</p>
               </div>
               <div className="text-right">
                 <p className="text-[#F59E0B] font-display font-bold text-base">₹{(car.pricePer8Hours/1000)}k</p>
@@ -740,7 +880,7 @@ export default function CustomerDashboard({ dbState, lang, initialOpenWizard = f
           <div className="absolute inset-0 z-10 flex items-center justify-center p-8">
             <img 
               src={viewMode === 'exterior' ? selectedCar.image : selectedCar.interiorImage} 
-              alt={selectedCar.name}
+              alt={translateText(selectedCar.name, lang)}
               className="w-full h-full object-cover rounded-2xl shadow-[0_15px_40px_rgba(0,0,0,0.6)] border border-[#F59E0B]/10 transition-all duration-500 transform hover:scale-[1.02]"
             />
           </div>
@@ -777,9 +917,9 @@ export default function CustomerDashboard({ dbState, lang, initialOpenWizard = f
 
           <div className="absolute bottom-0 left-0 w-full z-20 bg-slate-950/90 border-t border-[#F59E0B]/10 p-5 flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="text-center md:text-left">
-              <h4 className="font-serif text-lg font-bold text-slate-100">{selectedCar.name}</h4>
+              <h4 className="font-serif text-lg font-bold text-slate-100">{translateText(selectedCar.name, lang)}</h4>
               <p className="text-slate-400 text-xs mt-0.5 font-sans">
-                {selectedCar.specs.engine} • {selectedCar.specs.seating} • {selectedCar.specs.color}
+                {translateText(selectedCar.specs.engine, lang)} • {translateText(selectedCar.specs.seating, lang)} • {translateText(selectedCar.specs.color, lang)}
               </p>
             </div>
             
@@ -796,19 +936,19 @@ export default function CustomerDashboard({ dbState, lang, initialOpenWizard = f
         <div className="lg:col-span-12 grid grid-cols-1 md:grid-cols-4 gap-4 mt-4">
           <div className="glass-card p-5 rounded-2xl border-l-4 border-l-[#F59E0B]">
             <p className="text-[10px] text-slate-500 uppercase tracking-widest font-sans">{t.specsEngine}</p>
-            <p className="text-base font-bold text-slate-200 mt-1 font-serif">{selectedCar.specs.engine}</p>
+            <p className="text-base font-bold text-slate-200 mt-1 font-serif">{translateText(selectedCar.specs.engine, lang)}</p>
           </div>
           <div className="glass-card p-5 rounded-2xl border-l-4 border-l-[#F59E0B]">
             <p className="text-[10px] text-slate-500 uppercase tracking-widest font-sans">{t.specsSeating}</p>
-            <p className="text-base font-bold text-slate-200 mt-1 font-serif">{selectedCar.specs.seating}</p>
+            <p className="text-base font-bold text-slate-200 mt-1 font-serif">{translateText(selectedCar.specs.seating, lang)}</p>
           </div>
           <div className="glass-card p-5 rounded-2xl border-l-4 border-l-[#F59E0B]">
             <p className="text-[10px] text-slate-500 uppercase tracking-widest font-sans">{t.specsColor}</p>
-            <p className="text-base font-bold text-slate-200 mt-1 font-serif">{selectedCar.specs.color}</p>
+            <p className="text-base font-bold text-slate-200 mt-1 font-serif">{translateText(selectedCar.specs.color, lang)}</p>
           </div>
           <div className="glass-card p-5 rounded-2xl border-l-4 border-l-[#F59E0B]">
-            <p className="text-[10px] text-slate-500 uppercase tracking-widest font-sans">Fleet Owner Partner</p>
-            <p className="text-base font-bold text-slate-200 mt-1 font-serif">{selectedCar.ownerName}</p>
+            <p className="text-[10px] text-slate-500 uppercase tracking-widest font-sans">{t.ownerPartner}</p>
+            <p className="text-base font-bold text-slate-200 mt-1 font-serif">{translateText(selectedCar.ownerName, lang)}</p>
           </div>
         </div>
 
@@ -823,7 +963,7 @@ export default function CustomerDashboard({ dbState, lang, initialOpenWizard = f
                 key={idx}
                 className="bg-slate-950/60 border border-[#F59E0B]/10 rounded-full px-4 py-1.5 text-xs text-slate-300 font-sans"
               >
-                ✨ {feat}
+                ✨ {translateText(feat, lang)}
               </span>
             ))}
           </div>
@@ -854,8 +994,8 @@ export default function CustomerDashboard({ dbState, lang, initialOpenWizard = f
                     : 'bg-slate-900/40 border-slate-800'
                 }`}
               >
-                <h5 className="font-serif text-[#F59E0B] font-bold text-sm">{dist.name}</h5>
-                <p className="text-xs text-slate-400 mt-0.5">{dist.count} Cars ({dist.type})</p>
+                <h5 className="font-serif text-[#F59E0B] font-bold text-sm">{translateText(dist.name, lang)}</h5>
+                <p className="text-xs text-slate-400 mt-0.5">{dist.count} Cars ({translateText(dist.type, lang)})</p>
               </div>
             ))}
           </div>
@@ -867,7 +1007,7 @@ export default function CustomerDashboard({ dbState, lang, initialOpenWizard = f
 
           <div className="absolute bottom-4 left-4 z-10 glass-card p-4 rounded-xl border border-[#F59E0B]/20">
             <p className="text-[10px] text-slate-400 uppercase tracking-widest font-sans">Selected District</p>
-            <p className="text-base font-serif font-bold text-slate-100 mt-0.5">{activeDistrict}</p>
+            <p className="text-base font-serif font-bold text-slate-100 mt-0.5">{translateText(activeDistrict, lang)}</p>
             <p className="text-xs text-[#F59E0B] mt-1">
               Active Hub with {dbState.districts.find(d => d.name === activeDistrict)?.count || 5} luxury vehicles
             </p>
@@ -898,7 +1038,7 @@ export default function CustomerDashboard({ dbState, lang, initialOpenWizard = f
             </p>
           </div>
 
-          <div className="flex flex-col items-center text-center p-6 glass-card rounded-2xl border-slate-900">
+          <div className="flex flex-col items-center text-center p-6 glass-card rounded-2xl border border-slate-900">
             <div className="w-14 h-14 rounded-full bg-[#F59E0B]/10 border border-[#F59E0B]/30 flex items-center justify-center text-[#F59E0B] mb-5">
               <span className="material-symbols-outlined text-2xl font-light">support_agent</span>
             </div>
@@ -923,7 +1063,7 @@ export default function CustomerDashboard({ dbState, lang, initialOpenWizard = f
                   {wizardStep === 1 ? t.step1 : t.step2}
                 </h4>
                 <p className="text-[10px] text-slate-400 uppercase tracking-widest font-sans mt-0.5">
-                  Reserving: {selectedCar.name} (₹{selectedCar.pricePer8Hours} total)
+                  Reserving: {translateText(selectedCar.name, lang)} (₹{selectedCar.pricePer8Hours} total)
                 </p>
               </div>
               <button 
@@ -951,7 +1091,7 @@ export default function CustomerDashboard({ dbState, lang, initialOpenWizard = f
                     <p className="text-base font-bold text-slate-100 mt-0.5">{activeBookingId}</p>
                     <div className="h-[1px] bg-slate-800 my-3"></div>
                     <p className="text-[10px] text-slate-500 uppercase tracking-widest font-sans">Vehicle Reserved</p>
-                    <p className="text-sm font-bold text-[#F59E0B] mt-0.5">{selectedCar.name}</p>
+                    <p className="text-sm font-bold text-[#F59E0B] mt-0.5">{translateText(selectedCar.name, lang)}</p>
                   </div>
 
                   <button 
@@ -1003,7 +1143,7 @@ export default function CustomerDashboard({ dbState, lang, initialOpenWizard = f
                       className="bg-slate-950 border border-slate-800 focus:border-[#F59E0B] rounded-xl px-4 py-2.5 text-xs text-slate-300 focus:outline-none cursor-pointer"
                     >
                       {dbState.districts.map(d => (
-                        <option key={d.name} value={d.name}>{d.name}</option>
+                        <option key={d.name} value={d.name}>{translateText(d.name, lang)}</option>
                       ))}
                     </select>
                   </div>
@@ -1027,7 +1167,7 @@ export default function CustomerDashboard({ dbState, lang, initialOpenWizard = f
                       className="bg-slate-950 border border-slate-800 focus:border-[#F59E0B] rounded-xl px-4 py-2.5 text-xs text-slate-300 focus:outline-none cursor-pointer"
                     >
                       {dbState.districts.map(d => (
-                        <option key={d.name} value={d.name}>{d.name}</option>
+                        <option key={d.name} value={d.name}>{translateText(d.name, lang)}</option>
                       ))}
                     </select>
                   </div>
